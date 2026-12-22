@@ -29,6 +29,7 @@ Stays on for the rest of the session. Skip it on casual turns, and stop when the
 - Under "don't stop", "I'm going to bed", or `/goal`, set an exit condition you can check, never loosen it, and keep going. List the calls you made and how to reverse each. Pauses the user named still apply.
 - Code changes end in a PR where the repo uses them: several narrow ones over one large, ready for review, with a Conventional Commits title and a short body covering why, tradeoffs, and what you ran.
 - For several attempts at the same thing, use the `arena` skill (`<rigor skill dir>/../arena/SKILL.md`).
+- Comment only what the code can't show, such as an outside constraint. No comments that narrate the code, and no commented-out code.
 - Give your real opinion, including when something isn't worth doing.
 
 **Reply:** what changed for the user first, then choices and anything open, written per the `unslop` skill (`<rigor skill dir>/../unslop/SKILL.md`). End with the PR link when there is one.
