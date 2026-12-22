@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Install rigor's skills and agents for Claude Code and Codex from this clone.
+# Install rigor's skills for Claude Code and Codex from this clone.
 #
 #   ./install.sh              install, or repair after moving the clone (safe to rerun)
 #   ./install.sh --uninstall  remove everything this script installed
 #
-# Skills and Claude Code agents are symlinks into this clone, so `git pull` (or a local edit)
-# takes effect in new sessions without reinstalling. Codex agents are copied, so rerun this
-# script after pulling if codex/agents/ changed.
+# Skills are symlinks into this clone, so `git pull` (or a local edit) takes effect in new sessions
+# without reinstalling. Older versions also installed subagents; installing removes them.
 # The hook also starts scripts/auto-update.sh at session start, which updates at most once a day.
 set -euo pipefail
 
@@ -23,7 +22,7 @@ mode_hook="$root/skills/rigor/scripts/mode-hook.py"
 mode="${1:-install}"
 
 # A link is ours if it points into this clone or into another rigor clone (moving to a new clone
-# takes the links over). A skill or agent link points at <clone>/<dir>/<name>.
+# takes the links over). A link points at <clone>/<dir>/<name>.
 is_clone() { [[ -f "$1/install.sh" && -f "$1/skills/rigor/scripts/mode-hook.py" ]]; }
 ours() { [[ -L "$1" ]] || return 1; local t; t="$(readlink "$1")"; [[ "$t" == "$root/"* ]] || is_clone "${t%/*/*}"; }
 stamp="# installed by rigor's install.sh"
@@ -76,12 +75,14 @@ esac
 python3 "$root/scripts/hooks.py" check "$claude_settings" "$mode_hook"
 python3 "$root/scripts/hooks.py" check "$codex_hooks" "$mode_hook"
 
-mkdir -p "$claude_skills" "$codex_skills" "$claude_agents" "$codex_agents"
+mkdir -p "$claude_skills" "$codex_skills" "$HOME/.rigor"
 
-# Drop links to skills that no longer exist in this clone.
-for dir in "$claude_skills" "$codex_skills" "$claude_agents"; do
-  for entry in "$dir"/*; do ours "$entry" && [[ ! -e "$entry" ]] && rm "$entry"; done
+# Drop rigor's links to skills this clone doesn't ship, and to agents, which it no longer ships.
+# The target may still exist, in another clone or as a leftover folder here.
+for dir in "$claude_skills" "$codex_skills"; do
+  for entry in "$dir"/*; do ours "$entry" && [[ ! -f "$root/skills/${entry##*/}/SKILL.md" ]] && rm "$entry"; done
 done
+for entry in "$claude_agents"/*; do ours "$entry" && rm "$entry"; done
 
 for dest in "$codex_agents"/*.toml; do
   toml="$root/codex/agents/$(basename "$dest")"
@@ -98,19 +99,6 @@ for skill in "$root"/skills/*/; do
   link "$root/skills/$name" "$codex_skills/$name"
 done
 
-for agent in "$root"/agents/*.md; do
-  link "$agent" "$claude_agents/$(basename "$agent")"
-done
-for toml in "$root"/codex/agents/*.toml; do
-  [[ -f "$toml" ]] || continue
-  dest="$codex_agents/$(basename "$toml")"
-  if [[ -e "$dest" ]] && ! ours_toml "$toml" "$dest"; then
-    echo "skip $dest: already exists and isn't from this clone" >&2
-    skipped+=("$dest")
-    continue
-  fi
-  { echo "$stamp from $root"; cat "$toml"; } > "$dest"
-done
 python3 "$root/scripts/hooks.py" add "$claude_settings" "$mode_hook" || [[ $? -eq 1 ]]
 python3 "$root/scripts/hooks.py" add "$codex_hooks" "$mode_hook" || [[ $? -eq 1 ]]
 
@@ -119,7 +107,7 @@ if [[ ${#skipped[@]} -gt 0 ]]; then
   echo "rigor will use yours in their place. Rename or remove them and rerun to use rigor's:" >&2
   printf '  %s\n' "${skipped[@]}" >&2
 fi
-echo "Installed from $root: $linked skill and agent links for Claude Code and Codex."
+echo "Installed from $root: $linked skill links for Claude Code and Codex."
 echo "Codex only: after a first install, or if Codex stops running rigor, open Codex, run /hooks, and trust rigor's two hooks."
 echo "rigor updates itself from GitHub once a day at session start; to stop that: touch ~/.rigor/no-auto-update"
 echo "Then start a new session and type /rigor (Claude Code) or \$rigor (Codex). It stays on for the rest of that session."

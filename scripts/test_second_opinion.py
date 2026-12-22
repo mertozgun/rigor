@@ -208,7 +208,7 @@ class SecondOpinionTests(unittest.TestCase):
         # root is private to this run (the shared one holds other sessions' files).
         self.assertEqual(args[args.index("--setting-sources") + 1], "user")
         self.assertIn("--strict-mcp-config", args)
-        # Skills like `how` need subagents, and rigor keeps a todo list.
+        # The other CLI can use subagents and a todo list, but nothing that reaches outside the run.
         self.assertEqual(args[args.index("--tools") + 1], "Bash,Read,Edit,Write,Glob,Grep,Agent,TodoWrite")
         tmpdir = json.loads(self.record.read_text())["tmpdir"]
         self.assertTrue(tmpdir and not tmpdir.startswith(("/tmp/claude-", "/private/tmp/claude-")), tmpdir)
