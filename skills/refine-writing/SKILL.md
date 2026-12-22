@@ -1,10 +1,10 @@
 ---
-name: unslop
+name: refine-writing
 description: The writing standard for all prose you produce (replies, docs, PR descriptions, commit messages, comments). Use it while drafting and to edit existing text that reads as AI-generated, padded, or mannered.
 disable-model-invocation: true
 ---
 
-# Unslop
+# Refine writing
 
 Write plain, specific prose that a tired engineer can read once and act on. Apply these rules while drafting, then scan the result for the patterns below and rewrite what you find. Keep the meaning and the intended tone.
 

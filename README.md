@@ -13,9 +13,7 @@ git clone https://github.com/mertozgun/rigor.git ~/.local/share/rigor
 ~/.local/share/rigor/install.sh
 ```
 
-`install.sh` symlinks the skills into `~/.claude/skills/` and `~/.agents/skills/`, and registers a hook in `~/.claude/settings.json` and `~/.codex/hooks.json` next to any you already have. It never overwrites a skill it didn't create. In Codex, run `/hooks` once and trust rigor's two hooks. Then start a new session.
-
-rigor updates itself from `main` at most once a day, in the background at session start, and leaves the clone alone when you're working in it. Turn that off with `touch ~/.rigor/no-auto-update`. Update by hand with `git -C ~/.local/share/rigor pull && ~/.local/share/rigor/install.sh`, and remove everything with `install.sh --uninstall`.
+`install.sh` symlinks the skills into `~/.claude/skills/` and `~/.agents/skills/`, and never overwrites one of yours. To update, run `git -C ~/.local/share/rigor pull && ~/.local/share/rigor/install.sh`. To remove them, run `install.sh --uninstall`.
 
 ## Usage
 
@@ -25,7 +23,7 @@ Start a task with `/rigor` (Codex: `$rigor`):
 /rigor the list scrolls by a few pixels every 750ms even when idle. Reproduce it first, then fix and verify.
 ```
 
-It stays on for the rest of the session: a hook adds a short reminder to each turn and asks for a re-read after compaction. Start a message with "rigor off" to turn it off.
+It covers that task and its follow-ups. In a long session, call it again if the agent drifts.
 
 For long work, combine it with `/goal`:
 
@@ -40,13 +38,13 @@ For long work, combine it with `/goal`:
 | `rigor` | You're starting any nontrivial task. |
 | `arena` | You want several independent attempts at the same thing, then the best parts combined. |
 | `interrogate` | You want another model family to review a change. |
-| `unslop` | You're writing or cleaning up prose. |
+| `refine-writing` | You're writing or cleaning up prose. |
 
 None of them load on their own: they run only when you type them or `rigor` points to them.
 
 ## Development
 
-Run `scripts/smoke.sh` before pushing; it runs every test and check with no model calls. `scripts/check.py` fails when `rigor`'s `SKILL.md` grows past 3,500 characters. To add a rule, first look for one to remove.
+Before pushing, run `python3 scripts/check.py && python3 scripts/test_install.py`. `check.py` fails when `rigor`'s `SKILL.md` grows past 3,500 characters. To add a rule, first look for one to remove.
 
 ## License
 
