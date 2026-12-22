@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# Exercise every script rigor's skills call, in a throwaway directory. No model calls, no network.
+# Run every test and check, in a throwaway directory. No model calls, no network.
 # Run: scripts/smoke.sh
 set -uo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd -P)"
-s="$root/skills"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 failed=0
@@ -21,15 +20,8 @@ check() {
   fi
 }
 
-expect_exit() {
-  local want="$1"; shift
-  "$@" >/dev/null 2>&1
-  [[ $? -eq $want ]]
-}
-
 check "check.py" python3 "$root/scripts/check.py"
 check "installer regressions" python3 "$root/scripts/test_install.py"
-check "external agent regressions" python3 "$root/scripts/test_second_opinion.py"
 check "mode hook state machine" python3 "$root/scripts/test_mode_hook.py"
 check "auto-update end to end" "$root/scripts/test_auto_update.sh"
 
@@ -72,9 +64,6 @@ check "    settings.json back to the original" same_json "$h/.claude/settings.js
 check "    the user's {} hooks.json is kept" grep -qx '{}' "$h/.codex/hooks.json"
 check "    the user's Codex agent is kept" grep -qx '# my own agent' "$h/.codex/agents/rigor-agent.toml"
 check "  a malformed config stops install before any change" bash -c "m='$tmp/bad'; mkdir -p \$m/.claude; echo '{ // nope' > \$m/.claude/settings.json; ! HOME=\$m CODEX_HOME=\$m/.codex '$root/install.sh' >/dev/null 2>&1 && [ ! -e \$m/.claude/skills ]"
-
-check "second-opinion.sh --help" "$s/rigor/scripts/second-opinion.sh" --help
-check "second-opinion.sh exits 3 without the other CLI" expect_exit 3 env PATH=/usr/bin:/bin bash -c "echo hi | '$s/rigor/scripts/second-opinion.sh' --cli codex"
 
 echo
 [[ $failed -eq 0 ]] && echo "all smoke checks passed" || echo "$failed smoke check(s) failed"

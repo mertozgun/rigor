@@ -19,8 +19,7 @@ g -C "$tmp/origin" init -q -b main && g -C "$tmp/origin" add -A && g -C "$tmp/or
 g clone -q "$tmp/origin" "$tmp/clone"
 home="$tmp/home"
 mkdir "$home"
-# Only what we pass: a leaked CODEX_HOME would reinstall into the real Codex config, and a leaked
-# RIGOR_NESTED would silence the hook.
+# Only what we pass: a leaked CODEX_HOME would reinstall into the real Codex config.
 clean() { env -i HOME="$home" CODEX_HOME="$home/.codex" PATH="$PATH" "$@"; }
 clean "$tmp/clone/install.sh" > /dev/null
 

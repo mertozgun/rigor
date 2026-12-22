@@ -2,11 +2,11 @@
 
 A small set of skills for careful engineering work with coding agents in Claude Code and Codex: reproduce before fixing, keep changes small, verify on the real thing, and back every "done" with evidence.
 
-It used to be much larger. Current models plan, explore, delegate, and drive a browser well without being told how, so the instructions for that are gone. What's left is what a capable model still skips under pressure, the preferences it can't guess, and a script for getting a second opinion from another model family.
+It used to be much larger. Current models plan, explore, delegate, and drive a browser well without being told how, so the instructions for that are gone. What's left is what a capable model still skips under pressure and the preferences it can't guess.
 
 ## Install
 
-Requirements: `git`, `python3`, and `bash` (macOS or Linux). Install both `claude` and `codex` to get second opinions; opening PRs needs `gh`.
+Requirements: `git`, `python3`, and `bash` (macOS or Linux). `interrogate` and `arena` use another provider's model when the host can run one, as [T3 Code](https://t3.codes) can, and a subagent otherwise.
 
 ```bash
 git clone https://github.com/mertozgun/rigor.git ~/.local/share/rigor
@@ -43,10 +43,6 @@ For long work, combine it with `/goal`:
 | `unslop` | You're writing or cleaning up prose. |
 
 None of them load on their own: they run only when you type them or `rigor` points to them.
-
-## Second opinions
-
-`skills/rigor/scripts/second-opinion.sh` sends a prompt to the other CLI (Claude Code calls `codex exec`, Codex calls `claude -p`) and prints its answer. It's read-only by default. Add `--write --cd <worktree>` to let it write code there, sandboxed and with no network, and `--trace <file>` to record the run. Pick the model with `RIGOR_CODEX_MODEL` or `RIGOR_CLAUDE_MODEL`. See `--help`.
 
 ## Development
 
