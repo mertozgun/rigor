@@ -16,7 +16,6 @@ The state lives in the file, not the conversation, so compaction can't lose an "
 Never exit 2: in UserPromptSubmit that blocks the user's prompt.
 """
 import json
-import os
 import re
 import subprocess
 import sys
@@ -58,7 +57,7 @@ def main():
     except ValueError:
         return
     session = re.sub(r"[^\w-]", "", str(event.get("session_id", "")))
-    if not session or os.environ.get("RIGOR_NESTED"):
+    if not session:
         return
     name = event.get("hook_event_name", "")
     if name == "SessionStart" and event.get("source") == "startup":

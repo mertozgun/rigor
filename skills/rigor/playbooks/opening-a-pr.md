@@ -1,6 +1,6 @@
 # Opening a PR
 
-Use `gh`. Work in a git worktree branched from main, and leave unrelated uncommitted work alone.
+Work in a git worktree branched from main, and leave unrelated uncommitted work alone.
 
 - **Diff.** Read it once as a reviewer before committing. Remove dead code, debugging leftovers, and comments that narrate the code.
 - **Commits.** Small and ordered, each landable on its own. A regression test goes in the same commit as its fix.

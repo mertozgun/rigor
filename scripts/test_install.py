@@ -19,7 +19,6 @@ class InstallTests(unittest.TestCase):
         shutil.copytree(ROOT, self.clone, ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__"))
         self.home = self.base / "home"
         self.env = {**os.environ, "HOME": str(self.home), "CODEX_HOME": str(self.home / ".codex")}
-        self.env.pop("RIGOR_NESTED", None)
         self.env.pop("rigor_path", None)
 
     def install(self, *args):
