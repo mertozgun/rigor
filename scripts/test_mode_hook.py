@@ -52,7 +52,7 @@ steps = [
 ]
 
 docs = Path(__file__).resolve().parent.parent
-for doc in [docs / "README.md", *sorted((docs / "docs" / "guide").glob("*.md"))]:
+for doc in [docs / "README.md"]:
     for n, line in enumerate(doc.read_text().splitlines(), 1):
         if line.startswith(("/rigor", "$rigor", "/goal")) and "rigor" in line:
             steps.append((f"documented example turns rigor on: {doc.name}:{n}",

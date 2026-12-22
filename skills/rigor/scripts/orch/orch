@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-dir="$(cd "$(dirname "$0")" && pwd -P)"
-exec "$dir/../run-ts" "$dir/orch.ts" "$@"

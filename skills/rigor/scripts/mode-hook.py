@@ -39,9 +39,9 @@ def reminder(event_name, source):
     if event_name == "SessionStart":
         return (f"rigor is on for this session and the context was just {'compacted' if source == 'compact' else 'resumed'}. "
                 f"Before continuing, re-read {SKILL} in full; its text may be missing or cut short. "
-                'Stay in the playbook you were running. The user turns rigor off by starting a message with "rigor off".')
-    return ("rigor is on for this session. For a new task that needs care, pick its rigor playbook "
-            f"({SKILL}; re-read it if it's no longer in context). Back every \"done\" with evidence from this "
+                'The user turns rigor off by starting a message with "rigor off".')
+    return ("rigor is on for this session. For a task that needs care, follow "
+            f"{SKILL} (re-read it if it's no longer in context). Back every \"done\" with evidence from this "
             "session, and never weaken a test to make it pass. Casual turn: skip rigor.")
 
 

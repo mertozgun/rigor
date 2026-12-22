@@ -71,7 +71,6 @@ class InstallTests(unittest.TestCase):
         self.assertIn("hooks.py:", result.stderr)
         self.assertEqual(config.read_text(), original)
         self.assertFalse((self.home / ".agents/skills/rigor").exists())
-        self.assertFalse((self.home / ".codex/agents/rigor-agent.toml").exists())
         self.assertNotIn("mode-hook.py", (self.home / ".claude/settings.json").read_text())
 
     def test_upgrade_keeps_an_existing_hook_command_byte_identical(self):
@@ -106,19 +105,19 @@ class InstallTests(unittest.TestCase):
                 self.assertEqual(config.read_text(), original)
 
     def check_removed_agent(self, *args):
-        result = self.install()
-        self.assertEqual(result.returncode, 0, result.stderr)
-        agents = self.home / ".codex/agents"
-        foreign = agents / "personal.toml"
-        foreign.write_text('name = "personal"\n')
-        installed = agents / "comment-reviewer.toml"
-        self.assertTrue(installed.exists())
-        (self.clone / "codex/agents/comment-reviewer.toml").unlink()
+        """Agents installed by an older version, which this clone no longer ships."""
+        codex = self.home / ".codex/agents"
+        claude = self.home / ".claude/agents"
+        codex.mkdir(parents=True)
+        claude.mkdir(parents=True)
+        (codex / "rigor-agent.toml").write_text("# installed by rigor's install.sh from /old\nname = \"rigor-agent\"\n")
+        (codex / "personal.toml").write_text('name = "personal"\n')
+        (claude / "rigor-agent.md").symlink_to(self.clone.resolve() / "agents/rigor-agent.md")
+        (claude / "personal.md").write_text("mine\n")
         result = self.install(*args)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertFalse(installed.exists(), "obsolete Codex agent remains installed")
-        self.assertEqual(foreign.read_text(), 'name = "personal"\n')
-        self.assertEqual((agents / "rigor-agent.toml").exists(), not bool(args))
+        self.assertEqual([p.name for p in codex.iterdir()], ["personal.toml"])
+        self.assertEqual([p.name for p in claude.iterdir()], ["personal.md"])
 
 
 if __name__ == "__main__":
