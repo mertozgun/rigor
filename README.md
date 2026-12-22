@@ -46,7 +46,7 @@ None of them load on their own: they run only when you type them or `rigor` poin
 
 ## Development
 
-Run `scripts/smoke.sh` before pushing; it runs every test and check with no model calls. `scripts/check.py` fails when `rigor`'s `SKILL.md` grows past 5,000 characters. To add a rule, first look for one to remove.
+Run `scripts/smoke.sh` before pushing; it runs every test and check with no model calls. `scripts/check.py` fails when `rigor`'s `SKILL.md` grows past 3,500 characters. To add a rule, first look for one to remove.
 
 ## License
 
