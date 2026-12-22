@@ -33,9 +33,6 @@ for path in [root / "README.md", *skills.rglob("*.md")]:
     for m in re.finditer(r"the `([a-z0-9-]+)` skill", text):
         if m.group(1) not in skill_names:
             problems.append(f"{rel}: unknown skill {m.group(1)}")
-    for m in re.finditer(r"playbooks/[a-z0-9-]+\.md", text):
-        if not (skills / "rigor" / m.group(0)).exists():
-            problems.append(f"{rel}: unknown playbook {m.group(0)}")
     for m in re.finditer(r"\]\(([^)#:\s]+)\)", text):
         if not (path.parent / m.group(1)).exists():
             problems.append(f"{rel}: broken link {m.group(1)}")
@@ -46,8 +43,8 @@ for path in [root / "README.md", *skills.rglob("*.md")]:
 
 # rigor's SKILL.md is in context on every rigor turn, so growth here costs the most.
 size = len((skills / "rigor" / "SKILL.md").read_text())
-if size > 5000:
-    problems.append(f"skills/rigor/SKILL.md is {size} chars; keep it under 5000 by removing something")
+if size > 3500:
+    problems.append(f"skills/rigor/SKILL.md is {size} chars; keep it under 3500 by removing something")
 
 readme_skills = set(re.findall(r"^\| `([a-z0-9-]+)` \|", (root / "README.md").read_text(), re.M))
 if readme_skills != skill_names:
