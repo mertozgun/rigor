@@ -37,7 +37,7 @@ Four situations have their own file; read it when it applies:
 
 Checking your own work is the default and is usually enough. Get one outside review, before reporting done, only when a mistake would be costly or hard to undo: security, payments, data migrations, or code that runs where you can't test it.
 
-Use the other model family: pipe a prompt with the intent and the diff's path to `<rigor skill dir>/scripts/second-opinion.sh` (`--help` for options; `<rigor skill dir>` is this file's directory with symlinks resolved). Treat its findings as hypotheses: confirm each one, fix what is real, and verify the fix yourself. Review again only if the fix changed the approach.
+Use the `interrogate` skill (`<rigor skill dir>/../interrogate/SKILL.md`, where `<rigor skill dir>` is this file's directory with symlinks resolved). Fix what it confirms and verify the fix yourself. Review again only if the fix changed the approach.
 
 ## The user's rules
 
