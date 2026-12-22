@@ -75,12 +75,14 @@ esac
 python3 "$root/scripts/hooks.py" check "$claude_settings" "$mode_hook"
 python3 "$root/scripts/hooks.py" check "$codex_hooks" "$mode_hook"
 
-mkdir -p "$claude_skills" "$codex_skills"
+mkdir -p "$claude_skills" "$codex_skills" "$HOME/.rigor"
 
-# Drop links to skills and agents that no longer exist in this clone.
-for dir in "$claude_skills" "$codex_skills" "$claude_agents"; do
-  for entry in "$dir"/*; do ours "$entry" && [[ ! -e "$entry" ]] && rm "$entry"; done
+# Drop rigor's links to skills this clone doesn't ship, and to agents, which it no longer ships.
+# The target may still exist, in another clone or as a leftover folder here.
+for dir in "$claude_skills" "$codex_skills"; do
+  for entry in "$dir"/*; do ours "$entry" && [[ ! -f "$root/skills/${entry##*/}/SKILL.md" ]] && rm "$entry"; done
 done
+for entry in "$claude_agents"/*; do ours "$entry" && rm "$entry"; done
 
 for dest in "$codex_agents"/*.toml; do
   toml="$root/codex/agents/$(basename "$dest")"

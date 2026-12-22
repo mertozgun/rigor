@@ -39,7 +39,7 @@ For long work, combine it with `/goal`:
 |---|---|
 | `rigor` | You're starting any nontrivial task. |
 | `arena` | You want several independent attempts at the same thing, then the best parts combined. |
-| `interrogate` | You want another model family to try to break a change. |
+| `interrogate` | You want another model family to review a change. |
 | `unslop` | You're writing or cleaning up prose. |
 
 None of them load on their own: they run only when you type them or `rigor` points to them.

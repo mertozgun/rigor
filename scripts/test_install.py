@@ -104,6 +104,30 @@ class InstallTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 1, result.stderr)
                 self.assertEqual(config.read_text(), original)
 
+    def test_install_retires_what_another_existing_clone_still_has(self):
+        old = self.base / "old clone"
+        shutil.copytree(self.clone, old)
+        (old / "skills/retired").mkdir()
+        (old / "skills/retired/SKILL.md").write_text("---\nname: retired\n---\n")
+        (old / "agents").mkdir()
+        (old / "agents/retired.md").write_text("old\n")
+        subprocess.run([str(old / "install.sh")], env=self.env, check=True, capture_output=True)
+        agents = self.home / ".claude/agents"
+        agents.mkdir(parents=True, exist_ok=True)
+        (agents / "retired.md").symlink_to(old.resolve() / "agents/retired.md")
+        mine = self.home / ".claude/skills/mine"
+        mine.mkdir()
+        result = self.install()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        shipped = {p.parent.name for p in self.clone.glob("skills/*/SKILL.md")}
+        self.assertEqual({p.name for p in (self.home / ".claude/skills").iterdir()}, shipped | {"mine"})
+        self.assertEqual({p.name for p in (self.home / ".agents/skills").iterdir()}, shipped)
+        self.assertEqual(list(agents.iterdir()), [])
+
+    def test_auto_update_can_be_turned_off_right_after_install(self):
+        self.assertEqual(self.install().returncode, 0)
+        subprocess.run(["touch", str(self.home / ".rigor/no-auto-update")], check=True, capture_output=True)
+
     def check_removed_agent(self, *args):
         """Agents installed by an older version, which this clone no longer ships."""
         codex = self.home / ".codex/agents"

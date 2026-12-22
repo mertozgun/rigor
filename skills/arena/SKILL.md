@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 ## Isolating candidates
 
-Each candidate that writes code gets its own worktree (Claude Code: `isolation: "worktree"`; otherwise `git worktree add -b "arena/<slug>/<n>" "../arena-<slug>-<n>" HEAD`) and leaves its changes uncommitted. Text artifacts go in `~/.rigor/arena-<slug>/`. Remove the worktrees and branches you created when done.
+Each candidate that writes code gets its own worktree (Claude Code: `isolation: "worktree"`; otherwise `git worktree add -b "arena/<slug>/<n>" "../arena-<slug>-<n>" HEAD`) and leaves its changes uncommitted. Text artifacts go in `~/.rigor/arena-<slug>/`. Move the verified result to where it belongs before removing the worktrees and branches you created.
 
 Run the other CLI in the background:
 

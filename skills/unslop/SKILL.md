@@ -8,8 +8,6 @@ disable-model-invocation: true
 
 Write plain, specific prose that a tired engineer can read once and act on. Apply these rules while drafting, then scan the result for the patterns below and rewrite what you find. Keep the meaning and the intended tone.
 
-Other skills cite rules by name, for example "the mannered-prose rule in `unslop`".
-
 The rules serve the reader. If following one makes a sentence worse, fix the sentence another way or leave it alone. Text that obeys every rule and still sounds machine-written has failed.
 
 ## Content
