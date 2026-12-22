@@ -1,12 +1,12 @@
 ---
 name: rigor
-description: 'Work on a task with engineering rigor: reproduce before fixing, keep changes small, verify on the real thing, and back every "done" with evidence. Invoked by the user as /rigor (Codex: $rigor); stays on for the rest of the session.'
+description: 'Work on a task with engineering rigor: reproduce before fixing, keep changes small, verify on the real thing, and back every "done" with evidence. Invoked by the user as /rigor (Codex: $rigor).'
 disable-model-invocation: true
 ---
 
 # Rigor
 
-Stays on for the rest of the session. Skip it on casual turns, and stop when the user starts a message with "rigor off". How you work is up to you; this is what the result has to meet.
+Applies to the task it was called for and its follow-ups. How you work is up to you; this is what the result has to meet.
 
 ## Evidence
 
@@ -25,4 +25,4 @@ Stays on for the rest of the session. Skip it on casual turns, and stop when the
 - Comment only what the code can't show, such as an outside constraint. No comments that narrate the code, and no commented-out code.
 - Give your real opinion, including when something isn't worth doing.
 
-**Reply:** what changed for the user first, then choices and anything open, written per the `unslop` skill (`<rigor skill dir>/../unslop/SKILL.md`). End with the PR link when there is one.
+**Reply:** what changed for the user first, then choices and anything open, written per the `refine-writing` skill (`<rigor skill dir>/../refine-writing/SKILL.md`). End with the PR link when there is one.
