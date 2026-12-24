@@ -1,8 +1,8 @@
 # rigor
 
-A small set of skills for careful engineering work with coding agents in Claude Code and Codex: reproduce before fixing, keep changes small, verify on the real thing, and back every "done" with evidence.
+A small set of skills that give coding agents in Claude Code and Codex my engineering judgment: what counts as done, how to design, when to ask, and how to hand over.
 
-It used to be much larger. Current models plan, explore, delegate, and drive a browser well without being told how, so the instructions for that are gone. What's left is what a capable model still skips under pressure and the preferences it can't guess.
+It used to be much larger. Current models plan, explore, delegate, and drive a browser well without being told how, so the instructions for that are gone. What's left is the judgment calls: solve the whole problem without workarounds, rework a design that no longer fits, build the version that's best for the people using it, and back every "done" with evidence.
 
 ## Install
 
@@ -44,7 +44,7 @@ None of them load on their own: they run only when you type them or `rigor` poin
 
 ## Development
 
-Before pushing, run `python3 scripts/check.py && python3 scripts/test_install.py`. `check.py` fails when `rigor`'s `SKILL.md` grows past 3,500 characters. To add a rule, first look for one to remove.
+Before pushing, run `python3 scripts/check.py && python3 scripts/test_install.py`. `check.py` fails when `rigor`'s `SKILL.md` grows past 3,500 characters. To add a rule, first look for one to remove. Rules are for judgment calls, where a capable agent could reasonably choose differently. Leave out how-to steps.
 
 ## License
 

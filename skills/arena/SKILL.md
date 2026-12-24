@@ -1,17 +1,16 @@
 ---
 name: arena
-description: Run several independent attempts at the same task in parallel (host subagents plus one from another provider's model), pick the strongest as the base, and fold in the best parts of the others. Use for /arena, "arena this", or when a single attempt at a nontrivial design or piece of code would lock in the wrong shape.
+description: Three independent attempts at the same task, one of them by another provider's model, combined into one result.
 disable-model-invocation: true
 ---
 
 # Arena
 
-1. **Frame.** State the artifact and write 3-6 criteria you can score. Candidates see the task, not the criteria.
-2. **Fan out.** Launch three candidates at once: two host subagents and one on another provider's model (in T3 Code, `delegate_task`), which is where most of the diversity comes from. If you can't reach one, use a third host subagent and say so. Give them the same prompt, or one design direction each when exploring shapes. Ask for the artifact plus the alternatives it rejected and why.
-3. **Pick.** Read every candidate end to end and score it against the criteria. Choose the one a maintainer can extend most easily; on a tie, the smaller API.
-4. **Combine.** Fold in the one or two things worth taking from each loser, by hand, so the result reads as one design. If all candidates converged, ship that shape. If they diverged wildly, the framing was too loose: reframe and rerun instead of averaging.
-5. **Verify** the combined result on the real surface, as you would any other work.
+Run three attempts at once: two subagents and one on another provider's model (in T3 Code, `delegate_task`). If you can't reach one, use a third subagent and say so. Give them all the same requirements and starting point, and separate worktrees if they write code. Write down how you'll judge the attempts before you read them, and don't tell them.
 
-Each candidate that writes code gets its own worktree and leaves its changes uncommitted. Text artifacts go in `~/.rigor/arena-<slug>/`. Move the verified result to where it belongs before removing the worktrees and branches you created.
+- Start from the attempt a maintainer can extend most easily. On a tie, take the smaller API.
+- Take something from the others only if it makes that one better. Taking nothing is fine. The result should read as one design.
+- If the attempts differ because a requirement was missing, add it and rerun. Don't average them. If none is good enough, say so.
+- Verify the combined result itself. Passing attempts don't prove it.
 
-**Reply:** the result, which candidate was the base, what came from the others, what was rejected, any dropouts or fallbacks, and the verification output.
+**Reply:** the result, which attempt was the base and why, what came from the others, what you rejected, any fallback, and how you verified it.
